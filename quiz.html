@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-page="quiz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS TRAIL — Intelligence Terminal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransition"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="orb orb-blue"  style="width:450px;height:450px;top:-80px;left:-80px;opacity:0.5;animation-duration:12s;"></div>
+  <div class="orb orb-green" style="width:350px;height:350px;bottom:100px;right:-60px;opacity:0.4;animation-duration:9s;"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-title">Nexus Trail</span>
+          <span class="nav-logo-sub">Survival Interface v2.7</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+        <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+        <li><a href="quiz.html"        class="nav-link active"><span class="nav-icon">⚡</span>Intel</a></li>
+        <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Ranks</a></li>
+        <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+        <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="nav-status"><div class="status-dot"></div><span id="navStatusText">INTEL TEST</span></div>
+        <button class="theme-toggle" id="themeToggle"><div class="theme-toggle-thumb" id="themeThumb"></div></button>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+      <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+      <li><a href="quiz.html"        class="nav-link active"><span class="nav-icon">⚡</span>Intelligence Test</a></li>
+      <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Rankings</a></li>
+      <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+      <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+    </ul>
+  </div>
+
+  <!-- PAGE WRAPPER -->
+  <div class="page-wrapper">
+    <div class="container">
+
+      <div class="quiz-header reveal">
+        <div class="section-eyebrow"><span>INTELLIGENCE TEST — COGNITIVE TERMINAL</span></div>
+        <h1 class="section-title">INTEL <span class="highlight">ASSESSMENT</span></h1>
+        <p class="quiz-intro-text">
+          AI-administered cognitive evaluation. Results determine your survival classification.
+        </p>
+      </div>
+
+      <!-- QUIZ LAYOUT -->
+      <div class="quiz-layout">
+
+        <!-- LEFT SIDEBAR: System info -->
+        <div class="quiz-sidebar reveal delay-1">
+          <div class="glass-panel quiz-sys-panel">
+            <div class="corner-brackets"></div>
+            <div class="panel-header">
+              <span class="panel-title">TEST STATUS</span>
+            </div>
+            <div class="quiz-sys-body">
+              <div class="quiz-sys-item">
+                <div class="hud-label">SUBJECT ID</div>
+                <div class="quiz-sys-val" id="subjectId">NX-7-ALPHA</div>
+              </div>
+              <div class="quiz-sys-item">
+                <div class="hud-label">TEST MODE</div>
+                <div class="quiz-sys-val" style="color:var(--neon-blue)">COGNITIVE</div>
+              </div>
+              <div class="quiz-sys-item">
+                <div class="hud-label">QUESTIONS</div>
+                <div class="quiz-sys-val">03 / 03</div>
+              </div>
+              <div class="quiz-sys-item">
+                <div class="hud-label">ELAPSED</div>
+                <div class="quiz-sys-val" id="quizElapsed">00:00</div>
+              </div>
+            </div>
+            <!-- Progress Steps -->
+            <div class="quiz-steps">
+              <div class="quiz-step" id="step0">
+                <div class="quiz-step-dot" data-index="0"></div>
+                <span class="quiz-step-label">Q1</span>
+              </div>
+              <div class="quiz-step-line"></div>
+              <div class="quiz-step" id="step1">
+                <div class="quiz-step-dot" data-index="1"></div>
+                <span class="quiz-step-label">Q2</span>
+              </div>
+              <div class="quiz-step-line"></div>
+              <div class="quiz-step" id="step2">
+                <div class="quiz-step-dot" data-index="2"></div>
+                <span class="quiz-step-label">Q3</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scan Animation Panel -->
+          <div class="glass-panel quiz-scan-panel reveal delay-2">
+            <div class="panel-header">
+              <span class="panel-title">NEURAL SCAN</span>
+              <span class="panel-badge" id="scanBadge">ACTIVE</span>
+            </div>
+            <div class="quiz-scan-body">
+              <div class="scan-beam" id="scanBeam"></div>
+              <canvas class="scan-canvas" id="scanCanvas" width="200" height="100"></canvas>
+              <div class="scan-label" id="scanLabel">ANALYZING RESPONSE...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN QUIZ AREA -->
+        <div class="quiz-main reveal delay-2">
+
+          <!-- Quiz terminal wrapper -->
+          <div class="glass-panel quiz-terminal">
+            <div class="corner-brackets"></div>
+            <div class="quiz-terminal-header">
+              <div class="panel-title">COGNITIVE EVALUATION — UNIT <span id="questionNum" style="color:var(--neon-blue)">01</span></div>
+              <div class="quiz-progress-track">
+                <div class="quiz-progress-fill" id="quizProgressFill" style="width:33%"></div>
+              </div>
+            </div>
+
+            <!-- Question Display -->
+            <div class="quiz-question-wrap" id="quizQuestionWrap">
+              <!-- Question injected by quiz.js -->
+            </div>
+
+            <!-- Result Panel (hidden until quiz ends) -->
+            <div class="quiz-result-panel" id="quizResultPanel" style="display:none">
+              <!-- Injected by quiz.js -->
+            </div>
+
+          </div>
+        </div>
+      </div><!-- end .quiz-layout -->
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

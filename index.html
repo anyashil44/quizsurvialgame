@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-page="index">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS TRAIL — System Boot</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <!-- Page Transition Overlay -->
+  <div class="page-transition-overlay" id="pageTransition"></div>
+
+  <!-- Cursor Trail -->
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Background Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Holographic Orbs -->
+  <div class="orb orb-green" style="width:500px;height:500px;top:-100px;right:-100px;opacity:0.6;animation-duration:10s;"></div>
+  <div class="orb orb-blue" style="width:400px;height:400px;bottom:-50px;left:-80px;opacity:0.5;animation-duration:13s;"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-title">Nexus Trail</span>
+          <span class="nav-logo-sub">Survival Interface v2.7</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"   class="nav-link active"><span class="nav-icon">⌂</span>Base</a></li>
+        <li><a href="arena.html"   class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+        <li><a href="quiz.html"    class="nav-link"><span class="nav-icon">⚡</span>Intel</a></li>
+        <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Ranks</a></li>
+        <li><a href="profile.html" class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+        <li><a href="about.html"   class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <div class="nav-status">
+          <div class="status-dot"></div>
+          <span id="navStatusText">ONLINE</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-thumb" id="themeThumb"></div>
+        </button>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html"   class="nav-link active"><span class="nav-icon">⌂</span>Base</a></li>
+      <li><a href="arena.html"   class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+      <li><a href="quiz.html"    class="nav-link"><span class="nav-icon">⚡</span>Intelligence Test</a></li>
+      <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Rankings</a></li>
+      <li><a href="profile.html" class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+      <li><a href="about.html"   class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+    </ul>
+  </div>
+
+  <!-- ============ DATA TICKER ============ -->
+  <div class="data-ticker" style="position:fixed;top:68px;left:0;right:0;z-index:100;">
+    <div class="data-ticker-inner" id="dataTicker">
+      <span class="active-text">● NEXUS CORE ONLINE</span>
+      <span>PARTICIPANTS: 2,847</span>
+      <span class="active-text">● SIMULATION ACTIVE</span>
+      <span>THREAT LEVEL: MODERATE</span>
+      <span>SECTOR: ALPHA-7</span>
+      <span class="active-text">● AI MONITORING ENABLED</span>
+      <span>NETWORK PING: 4ms</span>
+      <span>UPTIME: 99.97%</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="active-text">● NEXUS CORE ONLINE</span>
+      <span>PARTICIPANTS: 2,847</span>
+      <span class="active-text">● SIMULATION ACTIVE</span>
+      <span>THREAT LEVEL: MODERATE</span>
+      <span>SECTOR: ALPHA-7</span>
+      <span class="active-text">● AI MONITORING ENABLED</span>
+      <span>NETWORK PING: 4ms</span>
+      <span>UPTIME: 99.97%</span>
+    </div>
+  </div>
+
+  <!-- ============ BOOT SCREEN ============ -->
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-container">
+      <div class="boot-logo-wrap">
+        <div class="boot-hex-ring">
+          <div class="boot-hex-inner">
+            <span class="boot-logo-symbol">◈</span>
+          </div>
+        </div>
+      </div>
+      <div class="boot-text-wrap">
+        <div class="boot-system-id">SYS-ID: NX-TRAIL-7 // CLEARANCE: ALPHA</div>
+        <div class="boot-typing-line" id="bootTypingLine">
+          <span class="boot-typed-text" id="bootTypedText"></span>
+          <span class="boot-cursor">▌</span>
+        </div>
+        <div class="boot-log" id="bootLog"></div>
+        <div class="boot-progress-wrap" id="bootProgressWrap">
+          <div class="boot-progress-bar" id="bootProgressBar"></div>
+          <div class="boot-progress-label">
+            <span id="bootProgressPct">0%</span>
+            <span>INITIALIZING</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN INTERFACE (Hidden during boot) ============ -->
+  <div class="page-wrapper" id="mainInterface" style="opacity:0;pointer-events:none;">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-inner">
+
+          <!-- Left: Main Copy -->
+          <div class="hero-copy reveal">
+            <div class="section-eyebrow">
+              <span>NEXUS TRAIL — MISSION CONTROL</span>
+            </div>
+            <h1 class="hero-title">
+              SURVIVAL<br/>
+              <span class="highlight">INTERFACE</span><br/>
+              <span class="hero-title-sub">ACTIVATED</span>
+            </h1>
+            <p class="hero-description">
+              You are connected to the Nexus Survival Grid. <br/>
+              Monitor participants. Test intelligence. Dominate the rankings.<br/>
+              <span style="color:var(--neon-green)">Your mission begins now.</span>
+            </p>
+            <div class="hero-actions">
+              <a href="arena.html" class="btn btn-primary btn-lg" id="enterSimBtn">
+                <span>⬡</span> Enter Simulation
+              </a>
+              <a href="quiz.html" class="btn btn-secondary btn-lg">
+                <span>⚡</span> Intel Test
+              </a>
+            </div>
+            <div class="hero-tags">
+              <span class="tag-badge">REAL-TIME</span>
+              <span class="tag-badge tag-blue">AI MONITORED</span>
+              <span class="tag-badge tag-red">HIGH DANGER</span>
+            </div>
+          </div>
+
+          <!-- Right: Dashboard HUD Panel -->
+          <div class="hero-dashboard reveal delay-2">
+            <div class="glass-panel hero-hud-panel">
+              <div class="corner-brackets"></div>
+              <div class="panel-header">
+                <span class="panel-title">SYSTEM STATUS</span>
+                <span class="panel-badge">LIVE</span>
+              </div>
+              <div class="hud-metrics-grid">
+                <div class="hud-metric">
+                  <div class="hud-label">ACTIVE SURVIVORS</div>
+                  <div class="hud-value" id="metricSurvivors">2,847</div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:71%"></div></div>
+                </div>
+                <div class="hud-metric">
+                  <div class="hud-label">MISSION TIMER</div>
+                  <div class="hud-value hud-value-blue" id="metricTimer">12:34</div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:45%;background:linear-gradient(90deg,var(--neon-blue),var(--neon-green))"></div></div>
+                </div>
+                <div class="hud-metric">
+                  <div class="hud-label">THREAT INDEX</div>
+                  <div class="hud-value hud-value-red" id="metricThreat">7.3</div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:73%;background:linear-gradient(90deg,var(--alert-red),var(--warning-amber))"></div></div>
+                </div>
+                <div class="hud-metric">
+                  <div class="hud-label">INTEL SCORE</div>
+                  <div class="hud-value" id="metricScore">—</div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="intelScoreBar" style="width:0%"></div></div>
+                </div>
+              </div>
+              <!-- Mini waveform -->
+              <div class="hud-wave-section">
+                <div class="hud-label" style="margin-bottom:8px">BIOMETRIC FEED</div>
+                <canvas class="hud-wave-canvas" id="waveCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADIENT LINE DIVIDER -->
+    <div class="gradient-line" style="margin: 40px 0;"></div>
+
+    <!-- STATS ROW -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card glass-panel reveal delay-1">
+            <div class="corner-brackets"></div>
+            <div class="stat-icon">◈</div>
+            <div class="stat-number" data-count="2847">0</div>
+            <div class="stat-label">Active Survivors</div>
+          </div>
+          <div class="stat-card glass-panel reveal delay-2">
+            <div class="corner-brackets"></div>
+            <div class="stat-icon" style="color:var(--neon-blue)">⚡</div>
+            <div class="stat-number hud-value-blue" data-count="412">0</div>
+            <div class="stat-label">Intel Tests Run</div>
+          </div>
+          <div class="stat-card glass-panel reveal delay-3">
+            <div class="corner-brackets"></div>
+            <div class="stat-icon" style="color:var(--alert-red)">◉</div>
+            <div class="stat-number hud-value-red" data-count="98">0</div>
+            <div class="stat-label">Eliminated Today</div>
+          </div>
+          <div class="stat-card glass-panel reveal delay-4">
+            <div class="corner-brackets"></div>
+            <div class="stat-icon" style="color:var(--warning-amber)">★</div>
+            <div class="stat-number" style="color:var(--warning-amber)" data-count="7">0</div>
+            <div class="stat-label">Elite Survivors</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION CARDS -->
+    <section class="nav-cards-section">
+      <div class="container">
+        <div class="section-eyebrow reveal"><span>CONTROL MODULES</span></div>
+        <div class="nav-cards-grid">
+
+          <a href="arena.html" class="nav-card glass-panel reveal delay-1">
+            <div class="corner-brackets"></div>
+            <div class="nav-card-icon">⏱</div>
+            <div class="nav-card-title">ARENA</div>
+            <div class="nav-card-desc">Survival countdown monitor. Watch the clock. Survive.</div>
+            <div class="nav-card-badge">LIVE</div>
+          </a>
+
+          <a href="quiz.html" class="nav-card glass-panel glass-panel-blue reveal delay-2">
+            <div class="corner-brackets"></div>
+            <div class="nav-card-icon" style="color:var(--neon-blue)">⚡</div>
+            <div class="nav-card-title" style="color:var(--neon-blue)">INTELLIGENCE</div>
+            <div class="nav-card-desc">AI-administered cognitive test. Prove your tactical mind.</div>
+            <div class="nav-card-badge" style="color:var(--neon-blue);border-color:rgba(0,194,255,0.3)">3 QUESTIONS</div>
+          </a>
+
+          <a href="leaderboard.html" class="nav-card glass-panel reveal delay-3">
+            <div class="corner-brackets"></div>
+            <div class="nav-card-icon" style="color:var(--warning-amber)">◈</div>
+            <div class="nav-card-title" style="color:var(--warning-amber)">RANKINGS</div>
+            <div class="nav-card-desc">Global survival leaderboard. Real-time rank tracking.</div>
+            <div class="nav-card-badge" style="color:var(--warning-amber);border-color:rgba(255,184,0,0.3)">TOP 10</div>
+          </a>
+
+          <a href="profile.html" class="nav-card glass-panel reveal delay-4">
+            <div class="corner-brackets"></div>
+            <div class="nav-card-icon" style="color:var(--neon-green)">◉</div>
+            <div class="nav-card-title">PROFILE</div>
+            <div class="nav-card-desc">Your survivor stats, XP, and mission records.</div>
+            <div class="nav-card-badge">PERSONAL</div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMINAL LOG PANEL -->
+    <section class="terminal-section">
+      <div class="container">
+        <div class="glass-panel terminal-panel reveal">
+          <div class="panel-header">
+            <span class="panel-title">NEXUS CORE — LIVE LOG</span>
+            <span class="panel-badge" style="color:var(--alert-red);border-color:rgba(255,59,59,0.3)">AUTO-SCROLL</span>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="gradient-line" style="margin-bottom:30px;"></div>
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="nav-logo-title">NEXUS TRAIL</span>
+            <span class="footer-sub">Survival Interface v2.7.0 // Classified System</span>
+          </div>
+          <div class="footer-links">
+            <a href="arena.html">Arena</a>
+            <a href="quiz.html">Intel Test</a>
+            <a href="leaderboard.html">Rankings</a>
+            <a href="profile.html">Profile</a>
+            <a href="about.html">About</a>
+          </div>
+          <div class="footer-sys-info">
+            <span>NODE: NX-7-ALPHA</span>
+            <span class="status-dot" style="display:inline-block;"></span>
+            <span style="color:var(--neon-green)">SYSTEMS OPERATIONAL</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- end #mainInterface -->
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

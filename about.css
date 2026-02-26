@@ -1,0 +1,217 @@
+/* ============================================================
+   about.css — Simulation Info Styles
+   ============================================================ */
+
+/* ---- HERO ---- */
+.about-hero {
+  padding: 40px 0 32px;
+  text-align: center;
+}
+
+.about-hero-text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ---- BRIEF GRID ---- */
+.about-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 60px;
+}
+
+.about-brief-panel {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition-fast);
+}
+
+.about-brief-panel:hover { transform: translateY(-4px); }
+
+.about-brief-icon {
+  font-size: 32px;
+  color: var(--neon-green);
+  text-shadow: var(--glow-green);
+  margin-bottom: 4px;
+}
+
+.about-brief-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--neon-green);
+}
+
+.about-brief-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+/* ---- ARCHITECTURE SECTION ---- */
+.about-arch-section { margin-bottom: 60px; }
+
+.about-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.about-tech-card { overflow: hidden; }
+
+.about-tech-list {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+}
+
+.tech-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 6px rgba(0, 255, 163, 0.5);
+  flex-shrink: 0;
+}
+
+/* ---- RULES SECTION ---- */
+.about-rules-section { margin-bottom: 60px; }
+
+.about-rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.about-rule {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  transition: transform var(--transition-fast);
+}
+
+.about-rule:hover { transform: translateX(6px); }
+
+.rule-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: rgba(0, 255, 163, 0.2);
+  letter-spacing: 2px;
+  min-width: 48px;
+  flex-shrink: 0;
+  transition: color var(--transition-med);
+}
+
+.about-rule:hover .rule-num { color: rgba(0, 255, 163, 0.5); }
+
+.rule-content { flex: 1; }
+
+.rule-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.rule-desc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.rule-status {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+
+.rule-status-active {
+  color: var(--neon-green);
+  border-color: rgba(0, 255, 163, 0.3);
+  background: rgba(0, 255, 163, 0.07);
+}
+
+/* ---- CREDITS ---- */
+.about-credits { margin-bottom: 40px; }
+
+.about-credits-panel { overflow: hidden; }
+
+.credits-body { padding: 16px 0; }
+
+.credits-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background var(--transition-fast);
+}
+
+.credits-row:hover { background: rgba(0, 255, 163, 0.02); }
+.credits-row:last-child { border-bottom: none; }
+
+.credits-role {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 160px;
+  flex-shrink: 0;
+}
+
+.credits-name {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* ---- CTA ---- */
+.about-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+  .about-brief-grid  { grid-template-columns: 1fr; }
+  .about-arch-grid   { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .about-rule    { flex-wrap: wrap; }
+  .rule-num      { font-size: 24px; }
+  .credits-role  { min-width: 120px; }
+}

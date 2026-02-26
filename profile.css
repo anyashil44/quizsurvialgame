@@ -1,0 +1,362 @@
+/* ============================================================
+   profile.css — Player Status Panel Styles
+   ============================================================ */
+
+.profile-header {
+  padding: 40px 0 24px;
+  text-align: center;
+}
+
+/* ---- PROFILE GRID ---- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  padding-bottom: 60px;
+  align-items: start;
+}
+
+.profile-left { position: sticky; top: calc(var(--navbar-height) + 20px); }
+
+/* ============================================================
+   IDENTITY CARD
+   ============================================================ */
+.profile-id-card {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+/* Avatar */
+.profile-avatar-ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid var(--neon-green);
+  margin: 0 auto 20px;
+  box-shadow: var(--glow-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: avatarPulse 3s ease-in-out infinite;
+}
+
+@keyframes avatarPulse {
+  0%, 100% { box-shadow: var(--glow-green); }
+  50%       { box-shadow: 0 0 40px rgba(0,255,163,0.6), 0 0 80px rgba(0,255,163,0.25); }
+}
+
+.profile-avatar-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 163, 0.2);
+}
+
+.profile-avatar-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(0, 255, 163, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar {
+  font-size: 36px;
+  color: var(--neon-green);
+  text-shadow: var(--glow-green);
+}
+
+/* Name Section */
+.profile-name-section { margin-bottom: 8px; }
+
+.profile-name-display {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  cursor: default;
+}
+
+.profile-name-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.profile-name-input {
+  width: 100%;
+  background: rgba(0, 255, 163, 0.05);
+  border: 1px solid rgba(0, 255, 163, 0.3);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  outline: none;
+  text-align: center;
+  transition: border-color var(--transition-fast);
+}
+
+.profile-name-input:focus {
+  border-color: var(--neon-green);
+  box-shadow: var(--glow-green);
+}
+
+/* ID Fields */
+.profile-id-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.profile-id-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-id-val {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* XP Section */
+.profile-xp-section { text-align: left; }
+
+/* ============================================================
+   STATS PANEL
+   ============================================================ */
+.profile-right { display: flex; flex-direction: column; gap: 20px; }
+
+.profile-stats-panel { overflow: hidden; }
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 24px;
+}
+
+.profile-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-stat-circle {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.profile-stat-circle svg {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+
+.stat-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 5;
+}
+
+.stat-fill {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 213.6; /* 2 * PI * 34 */
+  stroke-dashoffset: calc(213.6 - (213.6 * var(--pct, 0) / 100));
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.stat-circle-val {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neon-green);
+  letter-spacing: 1px;
+}
+
+.profile-stat-name {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ============================================================
+   MISSION LIST
+   ============================================================ */
+.profile-missions-panel { overflow: hidden; }
+
+.mission-list { padding: 8px 0; }
+
+.mission-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background var(--transition-fast);
+  animation: rowSlideIn 0.5s ease both;
+  cursor: default;
+}
+
+.mission-item:hover { background: rgba(0, 255, 163, 0.02); }
+.mission-item:last-child { border-bottom: none; }
+
+.mission-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.mission-info { flex: 1; }
+
+.mission-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.mission-desc {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.mission-bar-wrap {
+  width: 80px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mission-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1.2s ease;
+}
+
+.mission-status {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  width: 70px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.mission-status.complete { color: var(--neon-green); }
+.mission-status.active   { color: var(--warning-amber); }
+.mission-status.locked   { color: var(--text-muted); }
+
+/* ============================================================
+   BADGES GRID
+   ============================================================ */
+.profile-badges-panel { overflow: hidden; }
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+
+.badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.badge-item:hover { transform: translateY(-3px); }
+
+.badge-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.badge-item.earned .badge-icon-wrap {
+  border-color: var(--neon-green);
+  background: rgba(0, 255, 163, 0.06);
+  box-shadow: 0 0 12px rgba(0, 255, 163, 0.2);
+}
+
+.badge-item.locked .badge-icon-wrap {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+.badge-item.locked .badge-icon-wrap::after {
+  content: '🔒';
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  font-size: 12px;
+}
+
+.badge-name {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1100px) {
+  .profile-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .badges-grid        { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-left { position: static; }
+  .profile-stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .profile-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .badges-grid        { grid-template-columns: repeat(3, 1fr); }
+}

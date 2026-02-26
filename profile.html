@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-page="profile">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS TRAIL — Player Profile</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransition"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="orb orb-green" style="width:400px;height:400px;top:-60px;right:-60px;opacity:0.4;animation-duration:10s;"></div>
+  <div class="orb orb-blue"  style="width:350px;height:350px;bottom:50px;left:-60px;opacity:0.35;animation-duration:13s;"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-title">Nexus Trail</span>
+          <span class="nav-logo-sub">Survival Interface v2.7</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+        <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+        <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intel</a></li>
+        <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Ranks</a></li>
+        <li><a href="profile.html"     class="nav-link active"><span class="nav-icon">◉</span>Profile</a></li>
+        <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="nav-status"><div class="status-dot"></div><span id="navStatusText">PROFILE</span></div>
+        <button class="theme-toggle" id="themeToggle"><div class="theme-toggle-thumb" id="themeThumb"></div></button>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+      <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+      <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intelligence Test</a></li>
+      <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Rankings</a></li>
+      <li><a href="profile.html"     class="nav-link active"><span class="nav-icon">◉</span>Profile</a></li>
+      <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <div class="profile-header reveal">
+        <div class="section-eyebrow"><span>PLAYER STATUS PANEL</span></div>
+        <h1 class="section-title">SURVIVOR <span class="highlight">PROFILE</span></h1>
+      </div>
+
+      <div class="profile-grid">
+
+        <!-- LEFT: Identity Card -->
+        <div class="profile-left">
+          <div class="glass-panel profile-id-card reveal">
+            <div class="corner-brackets"></div>
+            <div class="profile-avatar-ring">
+              <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="profileAvatar">◉</div>
+              </div>
+            </div>
+
+            <!-- Editable Name -->
+            <div class="profile-name-section">
+              <div class="hud-label" style="text-align:center;margin-bottom:6px;">CALLSIGN</div>
+              <div class="profile-name-display" id="profileNameDisplay">GHOST_ALPHA</div>
+              <div class="profile-name-edit" id="profileNameEdit" style="display:none">
+                <input type="text" id="profileNameInput" class="profile-name-input" maxlength="20" placeholder="ENTER CALLSIGN"/>
+                <button class="btn btn-primary" id="saveNameBtn" style="padding:8px 16px;font-size:11px;">SAVE</button>
+              </div>
+              <button class="btn btn-ghost" id="editNameBtn" style="padding:6px 14px;font-size:10px;margin-top:8px;">✎ EDIT</button>
+            </div>
+
+            <div class="gradient-line" style="margin:16px 0;"></div>
+
+            <!-- Identity fields -->
+            <div class="profile-id-fields">
+              <div class="profile-id-field">
+                <span class="hud-label">PLAYER ID</span>
+                <span class="profile-id-val" id="profileId">NX-7-A4F2</span>
+              </div>
+              <div class="profile-id-field">
+                <span class="hud-label">STATUS</span>
+                <span class="profile-id-val" id="profileStatus" style="color:var(--neon-green)">ACTIVE</span>
+              </div>
+              <div class="profile-id-field">
+                <span class="hud-label">CLEARANCE</span>
+                <span class="profile-id-val">ALPHA-2</span>
+              </div>
+              <div class="profile-id-field">
+                <span class="hud-label">JOINED</span>
+                <span class="profile-id-val" id="profileJoined">2024-01-15</span>
+              </div>
+            </div>
+
+            <div class="gradient-line" style="margin:16px 0;"></div>
+
+            <!-- XP Bar -->
+            <div class="profile-xp-section">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                <span class="hud-label">EXPERIENCE POINTS</span>
+                <span class="hud-label" id="profileXpLabel">2,450 / 5,000 XP</span>
+              </div>
+              <div class="progress-bar-wrap" style="height:8px;border-radius:4px;">
+                <div class="progress-bar-fill" id="profileXpBar" style="width:0%;border-radius:4px;height:100%;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;">
+                <span class="hud-label">LEVEL <span id="profileLevel" style="color:var(--neon-green)">12</span></span>
+                <span class="hud-label">NEXT: LVL <span id="profileNextLevel" style="color:var(--neon-blue)">13</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Stats + Missions -->
+        <div class="profile-right">
+
+          <!-- Combat Stats -->
+          <div class="glass-panel profile-stats-panel reveal delay-1">
+            <div class="corner-brackets"></div>
+            <div class="panel-header">
+              <span class="panel-title">COMBAT STATS</span>
+              <span class="panel-badge">LIVE</span>
+            </div>
+            <div class="profile-stats-grid">
+              <div class="profile-stat-item">
+                <div class="profile-stat-circle" style="--fill-color: var(--neon-green)">
+                  <svg viewBox="0 0 80 80"><circle class="stat-track" cx="40" cy="40" r="34"/><circle class="stat-fill" cx="40" cy="40" r="34" style="stroke:var(--neon-green);--pct:78"/></svg>
+                  <div class="stat-circle-val">78%</div>
+                </div>
+                <div class="profile-stat-name">Survival Rate</div>
+              </div>
+              <div class="profile-stat-item">
+                <div class="profile-stat-circle">
+                  <svg viewBox="0 0 80 80"><circle class="stat-track" cx="40" cy="40" r="34"/><circle class="stat-fill" cx="40" cy="40" r="34" style="stroke:var(--neon-blue);--pct:91"/></svg>
+                  <div class="stat-circle-val" style="color:var(--neon-blue)">91%</div>
+                </div>
+                <div class="profile-stat-name">Intel Score</div>
+              </div>
+              <div class="profile-stat-item">
+                <div class="profile-stat-circle">
+                  <svg viewBox="0 0 80 80"><circle class="stat-track" cx="40" cy="40" r="34"/><circle class="stat-fill" cx="40" cy="40" r="34" style="stroke:var(--warning-amber);--pct:65"/></svg>
+                  <div class="stat-circle-val" style="color:var(--warning-amber)">65%</div>
+                </div>
+                <div class="profile-stat-name">Tactics</div>
+              </div>
+              <div class="profile-stat-item">
+                <div class="profile-stat-circle">
+                  <svg viewBox="0 0 80 80"><circle class="stat-track" cx="40" cy="40" r="34"/><circle class="stat-fill" cx="40" cy="40" r="34" style="stroke:var(--alert-red);--pct:42"/></svg>
+                  <div class="stat-circle-val" style="color:var(--alert-red)">42%</div>
+                </div>
+                <div class="profile-stat-name">Aggression</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mission Completion -->
+          <div class="glass-panel profile-missions-panel reveal delay-2">
+            <div class="corner-brackets"></div>
+            <div class="panel-header">
+              <span class="panel-title">MISSION LOG</span>
+              <span class="panel-badge" id="missionCompletePct">67% COMPLETE</span>
+            </div>
+            <div class="mission-list" id="missionList">
+              <!-- Injected by profile JS in main.js -->
+            </div>
+          </div>
+
+          <!-- Achievement Badges -->
+          <div class="glass-panel profile-badges-panel reveal delay-3">
+            <div class="panel-header">
+              <span class="panel-title">ACHIEVEMENT BADGES</span>
+            </div>
+            <div class="badges-grid" id="badgesGrid">
+              <!-- Injected dynamically -->
+            </div>
+          </div>
+
+        </div><!-- end .profile-right -->
+      </div><!-- end .profile-grid -->
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

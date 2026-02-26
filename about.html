@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-page="about">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS TRAIL — Simulation Info</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransition"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="orb orb-blue"  style="width:450px;height:450px;top:-60px;left:-60px;opacity:0.4;animation-duration:11s;"></div>
+  <div class="orb orb-green" style="width:350px;height:350px;bottom:100px;right:-40px;opacity:0.35;animation-duration:14s;"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-title">Nexus Trail</span>
+          <span class="nav-logo-sub">Survival Interface v2.7</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+        <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+        <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intel</a></li>
+        <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Ranks</a></li>
+        <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+        <li><a href="about.html"       class="nav-link active"><span class="nav-icon">◌</span>About</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="nav-status"><div class="status-dot"></div><span id="navStatusText">ABOUT</span></div>
+        <button class="theme-toggle" id="themeToggle"><div class="theme-toggle-thumb" id="themeThumb"></div></button>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+      <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+      <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intelligence Test</a></li>
+      <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Rankings</a></li>
+      <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+      <li><a href="about.html"       class="nav-link active"><span class="nav-icon">◌</span>About</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- Hero Banner -->
+      <div class="about-hero reveal">
+        <div class="section-eyebrow"><span>SIMULATION BRIEFING</span></div>
+        <h1 class="section-title">NEXUS TRAIL <span class="highlight">DECODED</span></h1>
+        <p class="about-hero-text">
+          A fully autonomous AI-controlled survival simulation. Real decisions. Real consequences.
+        </p>
+      </div>
+
+      <!-- Mission Brief -->
+      <div class="about-brief-grid">
+        <div class="glass-panel about-brief-panel reveal delay-1">
+          <div class="corner-brackets"></div>
+          <div class="about-brief-icon">◈</div>
+          <div class="about-brief-title">THE MISSION</div>
+          <div class="about-brief-desc">
+            Nexus Trail is a global survival simulation where participants are monitored by an advanced AI control system.
+            Every action, decision, and response is tracked in real-time across all sectors.
+          </div>
+        </div>
+        <div class="glass-panel about-brief-panel glass-panel-blue reveal delay-2">
+          <div class="corner-brackets"></div>
+          <div class="about-brief-icon" style="color:var(--neon-blue)">⚡</div>
+          <div class="about-brief-title" style="color:var(--neon-blue)">THE TEST</div>
+          <div class="about-brief-desc">
+            Intelligence assessments determine your cognitive class. Elite Survivors unlock higher clearance levels
+            and gain access to classified mission sectors.
+          </div>
+        </div>
+        <div class="glass-panel about-brief-panel reveal delay-3">
+          <div class="corner-brackets"></div>
+          <div class="about-brief-icon" style="color:var(--warning-amber)">★</div>
+          <div class="about-brief-title" style="color:var(--warning-amber)">THE RANKING</div>
+          <div class="about-brief-desc">
+            Global rankings are updated live. Top performers earn Elite Survivor status and gain
+            recognition in the Nexus Command database.
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM ARCHITECTURE -->
+      <div class="about-arch-section">
+        <div class="section-eyebrow reveal"><span>SYSTEM ARCHITECTURE</span></div>
+        <div class="about-arch-grid">
+          <div class="glass-panel about-tech-card reveal delay-1">
+            <div class="panel-header">
+              <span class="panel-title">FRONTEND LAYER</span>
+              <span class="panel-badge">ACTIVE</span>
+            </div>
+            <div class="about-tech-list">
+              <div class="tech-item"><span class="tech-dot"></span><span>HTML5 Semantic Structure</span></div>
+              <div class="tech-item"><span class="tech-dot"></span><span>CSS3 Advanced Animations</span></div>
+              <div class="tech-item"><span class="tech-dot"></span><span>Vanilla JavaScript ES6+</span></div>
+              <div class="tech-item"><span class="tech-dot"></span><span>Glassmorphism Design System</span></div>
+              <div class="tech-item"><span class="tech-dot"></span><span>Responsive Grid Layout</span></div>
+            </div>
+          </div>
+          <div class="glass-panel about-tech-card glass-panel-blue reveal delay-2">
+            <div class="panel-header">
+              <span class="panel-title">INTERFACE MODULES</span>
+              <span class="panel-badge" style="color:var(--neon-blue);border-color:rgba(0,194,255,0.3)">6 PAGES</span>
+            </div>
+            <div class="about-tech-list">
+              <div class="tech-item"><span class="tech-dot" style="background:var(--neon-blue)"></span><span>Boot Screen Animation</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--neon-blue)"></span><span>Holographic Timer System</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--neon-blue)"></span><span>AI Quiz Terminal</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--neon-blue)"></span><span>Live Leaderboard Engine</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--neon-blue)"></span><span>Player Profile Dashboard</span></div>
+            </div>
+          </div>
+          <div class="glass-panel about-tech-card reveal delay-3">
+            <div class="panel-header">
+              <span class="panel-title">SPECIAL FX</span>
+              <span class="panel-badge">RENDERING</span>
+            </div>
+            <div class="about-tech-list">
+              <div class="tech-item"><span class="tech-dot" style="background:var(--warning-amber)"></span><span>Particle Canvas System</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--warning-amber)"></span><span>Scan-line Overlay</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--warning-amber)"></span><span>Neon Glow Effects</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--warning-amber)"></span><span>Cursor Trail Animation</span></div>
+              <div class="tech-item"><span class="tech-dot" style="background:var(--warning-amber)"></span><span>Scroll Reveal System</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULATION RULES -->
+      <div class="about-rules-section">
+        <div class="section-eyebrow reveal"><span>SURVIVAL PROTOCOLS</span></div>
+        <div class="about-rules-list">
+          <div class="glass-panel about-rule reveal delay-1">
+            <div class="corner-brackets"></div>
+            <div class="rule-num">01</div>
+            <div class="rule-content">
+              <div class="rule-title">COGNITIVE ASSESSMENT</div>
+              <div class="rule-desc">All participants must complete the Intelligence Terminal evaluation before mission clearance is granted.</div>
+            </div>
+            <div class="rule-status rule-status-active">REQUIRED</div>
+          </div>
+          <div class="glass-panel about-rule reveal delay-2">
+            <div class="corner-brackets"></div>
+            <div class="rule-num">02</div>
+            <div class="rule-content">
+              <div class="rule-title">ARENA MONITORING</div>
+              <div class="rule-desc">Survival countdown is active in all sectors. Mission timers cannot be paused without command approval.</div>
+            </div>
+            <div class="rule-status rule-status-active">ENFORCED</div>
+          </div>
+          <div class="glass-panel about-rule reveal delay-3">
+            <div class="corner-brackets"></div>
+            <div class="rule-num">03</div>
+            <div class="rule-content">
+              <div class="rule-title">RANK PRESERVATION</div>
+              <div class="rule-desc">Ranking positions are updated every cycle. Score manipulation triggers automatic elimination.</div>
+            </div>
+            <div class="rule-status" style="color:var(--warning-amber);border-color:rgba(255,184,0,0.3);background:rgba(255,184,0,0.07)">WARNING</div>
+          </div>
+          <div class="glass-panel about-rule reveal delay-4">
+            <div class="corner-brackets"></div>
+            <div class="rule-num">04</div>
+            <div class="rule-content">
+              <div class="rule-title">AI OVERSIGHT</div>
+              <div class="rule-desc">The Nexus Core AI monitors all participant activity. Behavioral anomalies are flagged for review.</div>
+            </div>
+            <div class="rule-status" style="color:var(--neon-blue);border-color:rgba(0,194,255,0.3);background:rgba(0,194,255,0.07)">PASSIVE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEAM / CREDITS -->
+      <div class="about-credits reveal">
+        <div class="glass-panel about-credits-panel">
+          <div class="corner-brackets"></div>
+          <div class="panel-header">
+            <span class="panel-title">SIMULATION TEAM</span>
+            <span class="panel-badge">CLASSIFIED</span>
+          </div>
+          <div class="credits-body">
+            <div class="credits-row">
+              <span class="credits-role">PROJECT LEAD</span>
+              <span class="credits-name">NEXUS COMMAND</span>
+            </div>
+            <div class="credits-row">
+              <span class="credits-role">INTERFACE DESIGN</span>
+              <span class="credits-name">Nexus Trail Interface System</span>
+            </div>
+            <div class="credits-row">
+              <span class="credits-role">AI SYSTEMS</span>
+              <span class="credits-name">Nexus Core v2.7 Engine</span>
+            </div>
+            <div class="credits-row">
+              <span class="credits-role">TECHNOLOGIES</span>
+              <span class="credits-name">HTML5 · CSS3 · Vanilla JS</span>
+            </div>
+            <div class="credits-row">
+              <span class="credits-role">BUILD</span>
+              <span class="credits-name" id="aboutBuildDate">NEXUS-2024-ALPHA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA BUTTONS -->
+      <div class="about-cta reveal" style="padding-bottom:60px;">
+        <a href="arena.html" class="btn btn-primary btn-lg">⬡ ENTER SIMULATION</a>
+        <a href="quiz.html"  class="btn btn-secondary btn-lg">⚡ TAKE INTEL TEST</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

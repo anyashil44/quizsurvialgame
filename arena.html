@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-page="arena">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS TRAIL — Arena Monitor</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/arena.css" />
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransition"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="orb orb-red"   style="width:500px;height:500px;top:100px;right:-100px;opacity:0.5;animation-duration:11s;"></div>
+  <div class="orb orb-green" style="width:300px;height:300px;bottom:100px;left:-60px;opacity:0.4;animation-duration:14s;"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-title">Nexus Trail</span>
+          <span class="nav-logo-sub">Survival Interface v2.7</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+        <li><a href="arena.html"       class="nav-link active"><span class="nav-icon">⏱</span>Arena</a></li>
+        <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intel</a></li>
+        <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Ranks</a></li>
+        <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+        <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="nav-status"><div class="status-dot"></div><span id="navStatusText">ARENA LIVE</span></div>
+        <button class="theme-toggle" id="themeToggle"><div class="theme-toggle-thumb" id="themeThumb"></div></button>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+      <li><a href="arena.html"       class="nav-link active"><span class="nav-icon">⏱</span>Arena</a></li>
+      <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intelligence Test</a></li>
+      <li><a href="leaderboard.html" class="nav-link"><span class="nav-icon">◈</span>Rankings</a></li>
+      <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+      <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+    </ul>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="arena-header reveal">
+        <div class="section-eyebrow"><span>ARENA — SURVIVAL COUNTDOWN MONITOR</span></div>
+        <h1 class="section-title">MISSION <span class="highlight">CONTROL</span></h1>
+      </div>
+
+      <!-- Main Arena Grid -->
+      <div class="arena-grid">
+
+        <!-- CENTER: Circular Timer -->
+        <div class="arena-center reveal">
+          <div class="timer-container glass-panel">
+            <div class="corner-brackets"></div>
+            <div class="panel-header">
+              <span class="panel-title">COUNTDOWN TIMER</span>
+              <span class="panel-badge" id="timerStatusBadge">STANDBY</span>
+            </div>
+
+            <!-- The holographic circular timer -->
+            <div class="timer-holo-wrap">
+              <div class="timer-holo" id="timerHolo">
+                <!-- Rotating rings -->
+                <div class="timer-ring timer-ring-outer"></div>
+                <div class="timer-ring timer-ring-mid"></div>
+                <div class="timer-ring timer-ring-inner"></div>
+                <!-- SVG Progress Circle -->
+                <svg class="timer-svg" viewBox="0 0 220 220">
+                  <circle class="timer-track" cx="110" cy="110" r="96"/>
+                  <circle class="timer-progress" cx="110" cy="110" r="96" id="timerCircle"/>
+                </svg>
+                <!-- Center Display -->
+                <div class="timer-center-display">
+                  <div class="timer-value" id="timerDisplay">10:00</div>
+                  <div class="timer-unit">MIN : SEC</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timer Controls -->
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="timerStart">▶ START</button>
+              <button class="btn btn-ghost"   id="timerPause">⏸ PAUSE</button>
+              <button class="btn btn-danger"  id="timerReset">↺ RESET</button>
+            </div>
+
+            <!-- Mission Status Text -->
+            <div class="timer-status-text" id="missionStatusText">
+              ◈ AWAITING SIGNAL — MISSION NOT STARTED
+            </div>
+          </div>
+        </div>
+
+        <!-- LEFT: Live Telemetry -->
+        <div class="arena-left">
+          <div class="glass-panel telemetry-panel reveal delay-1">
+            <div class="corner-brackets"></div>
+            <div class="panel-header">
+              <span class="panel-title">LIVE TELEMETRY</span>
+              <span class="panel-badge">AUTO</span>
+            </div>
+            <div class="telemetry-list">
+              <div class="telemetry-row">
+                <span class="telemetry-label">OXYGEN LVL</span>
+                <div class="telemetry-bar-wrap">
+                  <div class="telemetry-bar" style="width:87%;background:linear-gradient(90deg,var(--neon-green),var(--neon-blue))" id="oxyBar"></div>
+                </div>
+                <span class="telemetry-value" id="oxyVal">87%</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">STAMINA</span>
+                <div class="telemetry-bar-wrap">
+                  <div class="telemetry-bar" style="width:63%;background:linear-gradient(90deg,var(--warning-amber),var(--neon-green))" id="stamBar"></div>
+                </div>
+                <span class="telemetry-value" id="stamVal">63%</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">THREAT LVL</span>
+                <div class="telemetry-bar-wrap">
+                  <div class="telemetry-bar" style="width:45%;background:linear-gradient(90deg,var(--alert-red),var(--warning-amber))" id="threatBar"></div>
+                </div>
+                <span class="telemetry-value" id="threatVal">45%</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">INTEL LINK</span>
+                <div class="telemetry-bar-wrap">
+                  <div class="telemetry-bar" style="width:92%;background:linear-gradient(90deg,var(--neon-blue),var(--neon-green))" id="intelBar"></div>
+                </div>
+                <span class="telemetry-value" id="intelVal">92%</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">SHIELD</span>
+                <div class="telemetry-bar-wrap">
+                  <div class="telemetry-bar" style="width:34%;background:linear-gradient(90deg,var(--alert-red),var(--warning-amber))" id="shieldBar"></div>
+                </div>
+                <span class="telemetry-value" id="shieldVal">34%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTOR MAP -->
+          <div class="glass-panel sector-panel reveal delay-2">
+            <div class="panel-header">
+              <span class="panel-title">SECTOR MAP</span>
+              <span class="panel-badge">ALPHA-7</span>
+            </div>
+            <div class="sector-map" id="sectorMap">
+              <!-- Cells generated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Mission Log + Stats -->
+        <div class="arena-right">
+          <!-- Stats cluster -->
+          <div class="glass-panel arena-stats-panel reveal delay-1">
+            <div class="panel-header">
+              <span class="panel-title">MISSION STATS</span>
+            </div>
+            <div class="arena-stats-grid">
+              <div class="arena-stat">
+                <div class="hud-label">SURVIVORS</div>
+                <div class="hud-value" id="arenaSurvivors">2,847</div>
+              </div>
+              <div class="arena-stat">
+                <div class="hud-label">ELIMINATED</div>
+                <div class="hud-value hud-value-red" id="arenaEliminated">98</div>
+              </div>
+              <div class="arena-stat">
+                <div class="hud-label">ROUND</div>
+                <div class="hud-value hud-value-blue" id="arenaRound">01</div>
+              </div>
+              <div class="arena-stat">
+                <div class="hud-label">SCORE</div>
+                <div class="hud-value" id="arenaScore" style="color:var(--warning-amber)">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Log -->
+          <div class="glass-panel arena-log-panel reveal delay-2">
+            <div class="corner-brackets"></div>
+            <div class="panel-header">
+              <span class="panel-title">EVENT LOG</span>
+              <span class="panel-badge" style="color:var(--alert-red);border-color:rgba(255,59,59,0.3)">LIVE</span>
+            </div>
+            <div class="arena-log-body" id="arenaLogBody">
+              <!-- Populated by timer.js -->
+            </div>
+          </div>
+
+          <!-- Danger Alert -->
+          <div class="glass-panel arena-alert-panel reveal delay-3" id="dangerAlert" style="display:none">
+            <div class="arena-alert-inner">
+              <div class="arena-alert-icon">⚠</div>
+              <div>
+                <div class="arena-alert-title">CRITICAL WARNING</div>
+                <div class="arena-alert-msg" id="alertMsg">Time running out!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end .arena-grid -->
+
+    </div>
+  </div><!-- end .page-wrapper -->
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

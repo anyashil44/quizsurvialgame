@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-page="leaderboard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS TRAIL — Rankings</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/leaderboard.css" />
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransition"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="orb orb-green" style="width:500px;height:500px;top:-80px;right:-80px;opacity:0.4;animation-duration:12s;"></div>
+  <div class="orb orb-blue"  style="width:350px;height:350px;bottom:50px;left:-80px;opacity:0.35;animation-duration:10s;"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-title">Nexus Trail</span>
+          <span class="nav-logo-sub">Survival Interface v2.7</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+        <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+        <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intel</a></li>
+        <li><a href="leaderboard.html" class="nav-link active"><span class="nav-icon">◈</span>Ranks</a></li>
+        <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+        <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="nav-status"><div class="status-dot"></div><span id="navStatusText">RANKINGS</span></div>
+        <button class="theme-toggle" id="themeToggle"><div class="theme-toggle-thumb" id="themeThumb"></div></button>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html"       class="nav-link"><span class="nav-icon">⌂</span>Base</a></li>
+      <li><a href="arena.html"       class="nav-link"><span class="nav-icon">⏱</span>Arena</a></li>
+      <li><a href="quiz.html"        class="nav-link"><span class="nav-icon">⚡</span>Intelligence Test</a></li>
+      <li><a href="leaderboard.html" class="nav-link active"><span class="nav-icon">◈</span>Rankings</a></li>
+      <li><a href="profile.html"     class="nav-link"><span class="nav-icon">◉</span>Profile</a></li>
+      <li><a href="about.html"       class="nav-link"><span class="nav-icon">◌</span>About</a></li>
+    </ul>
+  </div>
+
+  <!-- PAGE WRAPPER -->
+  <div class="page-wrapper">
+    <div class="container">
+
+      <div class="lb-header reveal">
+        <div class="section-eyebrow"><span>GLOBAL RANKING DATABASE</span></div>
+        <h1 class="section-title">SURVIVAL <span class="highlight">RANKINGS</span></h1>
+        <p class="lb-intro">Live-sorted global leaderboard. Top survivors ranked by performance index.</p>
+      </div>
+
+      <!-- PODIUM TOP 3 -->
+      <div class="podium-row reveal">
+        <div class="podium-card glass-panel podium-2" id="podium2">
+          <div class="corner-brackets"></div>
+          <div class="podium-rank">02</div>
+          <div class="podium-avatar" id="podiumAvatar2"></div>
+          <div class="podium-name" id="podiumName2">—</div>
+          <div class="podium-score" id="podiumScore2">0</div>
+          <div class="podium-label">TACTICAL THINKER</div>
+          <div class="podium-base podium-base-2"></div>
+        </div>
+        <div class="podium-card glass-panel podium-1" id="podium1">
+          <div class="corner-brackets"></div>
+          <div class="podium-crown">★</div>
+          <div class="podium-rank">01</div>
+          <div class="podium-avatar podium-avatar-1" id="podiumAvatar1"></div>
+          <div class="podium-name" id="podiumName1">—</div>
+          <div class="podium-score" id="podiumScore1">0</div>
+          <div class="podium-label">ELITE SURVIVOR</div>
+          <div class="podium-base podium-base-1"></div>
+        </div>
+        <div class="podium-card glass-panel podium-3" id="podium3">
+          <div class="corner-brackets"></div>
+          <div class="podium-rank">03</div>
+          <div class="podium-avatar" id="podiumAvatar3"></div>
+          <div class="podium-name" id="podiumName3">—</div>
+          <div class="podium-score" id="podiumScore3">0</div>
+          <div class="podium-label">FIELD OPERATIVE</div>
+          <div class="podium-base podium-base-3"></div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD TABLE -->
+      <div class="glass-panel lb-table-panel reveal">
+        <div class="corner-brackets"></div>
+        <div class="panel-header">
+          <span class="panel-title">RANKING DATABASE</span>
+          <div class="lb-filters">
+            <button class="lb-filter-btn active" data-filter="all">ALL</button>
+            <button class="lb-filter-btn" data-filter="elite">ELITE</button>
+            <button class="lb-filter-btn" data-filter="tactical">TACTICAL</button>
+          </div>
+        </div>
+
+        <!-- Table Header -->
+        <div class="lb-table-header">
+          <span class="lb-col-rank">RANK</span>
+          <span class="lb-col-name">SURVIVOR</span>
+          <span class="lb-col-score">SCORE</span>
+          <span class="lb-col-status">STATUS</span>
+          <span class="lb-col-intel">INTEL</span>
+          <span class="lb-col-time">TIME</span>
+        </div>
+
+        <!-- Table Body -->
+        <div class="lb-table-body" id="lbTableBody">
+          <!-- Rows injected by leaderboard.js -->
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="lb-bottom-stats reveal">
+        <div class="glass-panel lb-stat-card">
+          <div class="hud-label">TOTAL RANKED</div>
+          <div class="hud-value" id="lbTotalRanked">—</div>
+        </div>
+        <div class="glass-panel lb-stat-card">
+          <div class="hud-label">HIGHEST SCORE</div>
+          <div class="hud-value" style="color:var(--warning-amber);" id="lbHighScore">—</div>
+        </div>
+        <div class="glass-panel lb-stat-card">
+          <div class="hud-label">AVERAGE SCORE</div>
+          <div class="hud-value hud-value-blue" id="lbAvgScore">—</div>
+        </div>
+        <div class="glass-panel lb-stat-card">
+          <div class="hud-label">YOUR RANK</div>
+          <div class="hud-value" id="lbYourRank">—</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
